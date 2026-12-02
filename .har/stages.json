@@ -125,6 +125,21 @@
       "artifacts": [],
       "requiresAgentId": true,
       "tier": "full"
+    },
+    {
+      "id": "auth-change-gate",
+      "kind": "test",
+      "description": "Auth-focused API specs (guards, bearer/OIDC/OAuth helpers, MCP authorization) — registered, never on verify",
+      "script": "stages/auth-change-gate.sh",
+      "artifacts": [
+        {
+          "path": ".har/artifacts/auth-change-gate",
+          "kind": "directory",
+          "description": "Artifacts for the auth-change-gate stage"
+        }
+      ],
+      "requiresAgentId": true,
+      "tier": "full"
     }
   ],
   "commitGate": {

@@ -1,0 +1,68 @@
+{
+  "contractVersion": 1,
+  "id": "auth-change",
+  "title": "Authentication change",
+  "description": "Changes to sign-in, tokens, guards, permissions or OAuth/MCP authorization in the API: implement in a slot, then run the cumulative auth gate before a human reviews.",
+  "skills": [
+    {
+      "id": "factory-line",
+      "role": "orchestrator",
+      "install": "repo:.claude/skills/factory-line"
+    }
+  ],
+  "mcp": [],
+  "plugins": [],
+  "stations": [
+    {
+      "id": "implement",
+      "title": "Implement",
+      "description": "The auth change, in a HAR slot, committed after a passing har env verify --full.",
+      "work": {
+        "source": "none",
+        "ids": [],
+        "optional": true
+      }
+    },
+    {
+      "id": "auth-gate",
+      "title": "Auth gate",
+      "description": "The cumulative auth gate passes on the slot: every guard, token, OAuth and MCP-authorization spec, and a live sign-in smoke against the slot.",
+      "work": {
+        "source": "none",
+        "ids": [],
+        "optional": true
+      }
+    }
+  ],
+  "gate": {
+    "cumulative": true,
+    "optInEnv": null,
+    "stages": [
+      {
+        "id": "readiness",
+        "fromStation": "implement",
+        "tier": "full"
+      },
+      {
+        "id": "auth-change-gate",
+        "fromStation": "auth-gate",
+        "tier": "full"
+      }
+    ]
+  },
+  "extraStages": [
+    {
+      "id": "auth-change-gate",
+      "kind": "test",
+      "tier": "full",
+      "description": "Auth-focused API specs (guards, bearer/OIDC/OAuth helpers, MCP authorization) \u2014 registered, never on verify"
+    }
+  ],
+  "handoff": {
+    "autonomousShip": false,
+    "waitFor": "human review before merge or release"
+  },
+  "prototypeNotes": [
+    "Applies to changes under apps/api/src/guards, apps/api/src/app/endpoints/auth, apps/api/src/app/endpoints/oauth, apps/api/src/middlewares/mcp-authorization.middleware.ts and the token helpers in apps/api/src/helper."
+  ]
+}

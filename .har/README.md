@@ -142,6 +142,16 @@ Stages are the harness's single vocabulary for checks: templates and custom stag
   empty), and `build:production` / Storybook (CI builds them; too slow for a
   verify loop).
 
+## Factory lines
+
+| Line | Use it for | Stations | Gate |
+|------|-----------|----------|------|
+| [`auth-change`](lines/auth-change/line.json) | Changes to sign-in, tokens, guards, permissions, OAuth or MCP authorization in the API | `implement` → `auth-gate` | `readiness` (from `implement`), `auth-change-gate` — every auth-related API spec (from `auth-gate`) |
+
+Line gate stages never join `verificationStages`; run them on demand:
+`har line gate auth-gate --line auth-change --agent <id>`. A human reviews
+before merge.
+
 ## Run history
 
 Every entry point — `har env …`, MCP — runs the same packaged runtime and writes the same records under the main checkout `.har/runs/YYYY-MM-DD/`.
