@@ -413,12 +413,15 @@ export function runJest(workDir, specFiles, artifactsDir) {
     log(`  jest ${cfg}: ${files.length} spec file(s)`);
     const r = spawnSync(
       path.join(workDir, 'node_modules/.bin/jest'),
-      ['--config', cfg, '--ci', '--silent', '--json', `--outputFile=${reportFile}`, '--runTestsByPath', ...files],
+      // --forceExit: the app-module spec leaves Redis/Bull/Prisma handles open, and Jest would
+      // otherwise wait forever after the tests pass, hanging the gate. The timeout is a backstop.
+      ['--config', cfg, '--ci', '--silent', '--json', '--forceExit', `--outputFile=${reportFile}`, '--runTestsByPath', ...files],
       {
         cwd: workDir,
         encoding: 'utf8',
         env: { ...exampleEnv, ...process.env, NX_DAEMON: 'false' },
-        maxBuffer: 64 * 1024 * 1024
+        maxBuffer: 64 * 1024 * 1024,
+        timeout: 15 * 60 * 1000
       }
     );
     let summary = null;

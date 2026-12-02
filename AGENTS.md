@@ -31,6 +31,7 @@ surface.
 
 Full detail — slot environment, readiness, definition of done, project commands,
 commit gate: [`.har/README.md`](.har/README.md) and [`.har/stages.json`](.har/stages.json).
+
 <!-- har:agent-environment:end -->
 
 ## Project-specific notes

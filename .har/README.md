@@ -221,7 +221,7 @@ npm run build:production        # full production build (heavy; not in verify)
 |-------|-------|------|-------------|
 | Client (Angular dev server) | Per slot | `HARNESS_FE_BASE_PORT + AGENT_ID × HARNESS_PORT_STEP` | Scan `STEP` increments in the slot lane |
 | API (NestJS) | Per slot | `HARNESS_API_BASE_PORT + AGENT_ID × HARNESS_PORT_STEP` | Same |
-| Node inspector (API) | Per slot | `9200 + AGENT_ID × HARNESS_PORT_STEP` | Same |
+| Node inspector (API) | Per slot | `HARNESS_DEBUG_BASE_PORT` (default 9200) `+ AGENT_ID × HARNESS_PORT_STEP` | Same |
 | PostgreSQL | Per machine | `db` lane in `HARNESS_INFRA_PORT_LANES` | Scans the lane range; persisted in `.har/state/infra.env` |
 | Redis | Per machine | `redis` lane default in `HARNESS_INFRA_PORT_LANES` | **Not scanned** (not a runtime built-in lane). If the port is busy, change the lane default **and** `REDIS_PORT` in `env.template` together |
 
