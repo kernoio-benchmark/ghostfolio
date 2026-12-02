@@ -6,3 +6,8 @@
 /apps/client/src/polyfills.ts
 /dist
 /test/import
+/.claude/skills/factory-line
+/.claude/skills/har-maintain
+/.claude/skills/har-wt
+/.claude/skills/setup-har
+/.har

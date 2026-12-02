@@ -1,0 +1,37 @@
+{
+  "kind": "line",
+  "id": "auth-change",
+  "title": "Authentication change",
+  "program": "line.json",
+  "files": [
+    {
+      "src": "stages/auth-change-gate.sh",
+      "dest": ".har/stages/auth-change-gate.sh",
+      "executable": true
+    }
+  ],
+  "stages": [
+    {
+      "id": "auth-change-gate",
+      "kind": "test",
+      "description": "Auth-focused API specs (guards, bearer/OIDC/OAuth helpers, MCP authorization) \u2014 registered, never on verify",
+      "script": "stages/auth-change-gate.sh",
+      "artifacts": [
+        {
+          "path": ".har/artifacts/auth-change-gate",
+          "kind": "directory",
+          "description": "Artifacts for the auth-change-gate stage"
+        }
+      ],
+      "requiresAgentId": true,
+      "tier": "full"
+    }
+  ],
+  "nextSteps": [
+    "Edit .har/lines/auth-change/line.json \u2014 name the stations and bind tracker work",
+    "Edit .har/lines/auth-change/stages/auth-change-gate.sh \u2014 replace the TODO with the real gate",
+    "har line describe auth-change",
+    "har line gate implement --line auth-change"
+  ],
+  "docsPath": ".har/lines/auth-change/README.md"
+}

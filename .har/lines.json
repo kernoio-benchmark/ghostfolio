@@ -1,0 +1,15 @@
+{
+  "version": "1",
+  "lines": [
+    {
+      "id": "auth-change",
+      "source": "local",
+      "spec": "auth-change",
+      "stageIds": [
+        "auth-change-gate"
+      ],
+      "programPath": ".har/lines/auth-change/line.json",
+      "installedAt": "2026-12-02T23:36:12.410Z"
+    }
+  ]
+}
