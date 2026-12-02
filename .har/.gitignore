@@ -7,6 +7,7 @@ commit-bindings/
 work-units/
 work-attempts/
 validation-bindings/
+session-bindings/
 artifacts/
 state/
 maintain/
@@ -22,7 +23,6 @@ slots/
 # Generated at launch (also listed in repo-root .gitignore)
 .env.agent.*
 ecosystem.agent.*.config.cjs
-session-bindings/
 
 # Personal factory lines and their stage scripts (har line … --personal)
 local/

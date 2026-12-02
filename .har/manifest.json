@@ -1,24 +1,23 @@
 {
   "version": "1",
   "runtimeVersion": "1.0.0",
-  "cliVersion": "2.0.0-next.10",
+  "cliVersion": "2.0.0-next.12",
   "outputDir": ".har",
-  "createdAt": "2026-11-30T22:50:43.701Z",
-  "updatedAt": "2026-11-30T22:50:43.701Z",
-  "adaptationSummary": "HAR 2.0.0 upgrade: merged template .gitignore (line-gates/, session-bindings/); dropped 1.x .har/lib/verify-runner.mjs; kept team line ledger lines.json; AGENTS.md HAR section + Cursor rule refreshed. Ghostfolio adaptation unchanged (Nx NestJS api + Angular client per slot via PM2; shared postgres/redis with per-slot DB; prisma migrate deploy; agentSlots.max=3)",
+  "createdAt": "2026-12-02T15:50:25.340Z",
+  "updatedAt": "2026-12-02T15:50:25.340Z",
+  "adaptationSummary": "HAR 2.0.0-next.12",
   "profile": "default",
   "fileChecksums": {
-    ".gitignore": "013ea00d05bb7b31",
+    ".gitignore": "3c00f0a1e56e2b15",
     "ADAPT-PROMPT-prisma-drift.md": "e503963572a88f04",
-    "README.md": "537fc777ff231301",
-    "STAGES.md": "b7eccf2bc2bbc017",
+    "README.md": "ec46865783f6e9aa",
+    "STAGES.md": "26c7517c5d52b212",
     "docker-compose.agent.yml": "4846b82dab8c32e0",
     "ecosystem.agent.template.cjs": "0726afbd9bb19efb",
     "env.template": "b51fbc22fe278816",
     "gitignore.template": "cd13b779520b9ba6",
     "harness.env": "50f824982959465f",
     "justfile": "4031b427c60cd8c0",
-    "lines.json": "2d788caa4a676a5f",
     "stages.json": "f39330fcd6d190b9",
     "stages/README.sh": "23b2e858dd2dc27a",
     "stages/agent-usable.sh": "1a67ee071d3f46d6",
@@ -41,17 +40,17 @@
     "stages/readiness.sh": "8c8d7574d52d54b4"
   },
   "templateChecksums": {
-    "STAGES.md": "b7eccf2bc2bbc017",
+    "STAGES.md": "26c7517c5d52b212",
     "stages/README.sh": "23b2e858dd2dc27a",
     "stages/readiness.sh": "8c8d7574d52d54b4",
     "ecosystem.agent.template.cjs": "d61d6abc056ca32e",
     "env.template": "d219f0f4ae1e60a1",
     "stages/api-health.sh": "935bdde7cf0f7cab",
     "docker-compose.agent.yml": "391c6bd079f77ef5",
-    ".gitignore": "567f2af0bc452d61",
+    ".gitignore": "3c00f0a1e56e2b15",
     "harness.env": "d00867f7cc3a842a",
     "justfile": "4031b427c60cd8c0",
     "stages.json": "ac87f0db5339e6a6",
-    "README.md": "f1bb48299844e3f4"
+    "README.md": "12a06e026e63f073"
   }
 }
