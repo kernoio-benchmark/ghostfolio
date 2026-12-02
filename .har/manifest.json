@@ -1,0 +1,41 @@
+{
+  "version": "1",
+  "runtimeVersion": "1.0.0",
+  "cliVersion": "2.0.0-next.15",
+  "outputDir": ".har",
+  "createdAt": "2026-12-02T23:33:43.732Z",
+  "updatedAt": "2026-12-02T23:33:43.732Z",
+  "adaptationSummary": "Adapted for Ghostfolio: Nest API + Angular client per slot, shared Postgres (Prisma migrate+seed template) and Redis (REDIS_DB per slot), CI-equivalent lint/format/test stages, agent smoke readiness",
+  "profile": "default",
+  "fileChecksums": {
+    ".gitignore": "3c00f0a1e56e2b15",
+    "README.md": "feb7be1bee1c0e7b",
+    "STAGES.md": "26c7517c5d52b212",
+    "client-proxy.conf.mjs": "7f177a5bc2466426",
+    "docker-compose.agent.yml": "d219ce938b190dec",
+    "ecosystem.agent.template.cjs": "a9f9810fbcd1f424",
+    "env.template": "7119fe4affcd9abb",
+    "gitignore.template": "3c00f0a1e56e2b15",
+    "harness.env": "82a835fae070e792",
+    "justfile": "4031b427c60cd8c0",
+    "stages.json": "f604bd95b618dc13",
+    "stages/README.sh": "23b2e858dd2dc27a",
+    "stages/agent-smoke.sh": "45681202eaea12ac",
+    "stages/api-health.sh": "935bdde7cf0f7cab",
+    "stages/readiness.sh": "8c8d7574d52d54b4"
+  },
+  "templateChecksums": {
+    "STAGES.md": "26c7517c5d52b212",
+    "stages/README.sh": "23b2e858dd2dc27a",
+    "stages/readiness.sh": "8c8d7574d52d54b4",
+    "ecosystem.agent.template.cjs": "d61d6abc056ca32e",
+    "env.template": "d219f0f4ae1e60a1",
+    "stages/api-health.sh": "935bdde7cf0f7cab",
+    "docker-compose.agent.yml": "391c6bd079f77ef5",
+    ".gitignore": "3c00f0a1e56e2b15",
+    "harness.env": "d00867f7cc3a842a",
+    "justfile": "4031b427c60cd8c0",
+    "stages.json": "ac87f0db5339e6a6",
+    "README.md": "12a06e026e63f073"
+  }
+}

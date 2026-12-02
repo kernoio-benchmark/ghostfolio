@@ -1,0 +1,135 @@
+{
+  "version": "1",
+  "artifactsDir": "artifacts",
+  "logsDir": "logs",
+  "agentSlots": {
+    "min": 1,
+    "max": 3
+  },
+  "verificationStages": [
+    "typecheck",
+    "api-health",
+    "lint",
+    "format-check",
+    "unit-tests",
+    "readiness"
+  ],
+  "stages": [
+    {
+      "id": "setup-infra",
+      "kind": "setup",
+      "description": "Shared infrastructure (Docker, template DB)",
+      "artifacts": []
+    },
+    {
+      "id": "launch",
+      "kind": "launch",
+      "description": "Launch an isolated agent environment slot",
+      "artifacts": [
+        {
+          "path": ".env.agent.{agentId}",
+          "kind": "file",
+          "description": "Generated per-agent environment file in the session work dir"
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "kind": "verify",
+      "description": "Verification pipeline: runs stages.json verificationStages in order (tier \"quick\" by default; --full runs the whole list)",
+      "artifacts": [
+        {
+          "path": ".har/artifacts",
+          "kind": "directory",
+          "description": "Optional verification outputs such as reports, traces, screenshots, and logs"
+        }
+      ],
+      "acceptsArgs": [
+        "--full"
+      ]
+    },
+    {
+      "id": "status",
+      "kind": "inspect",
+      "description": "Inspect a running agent environment slot",
+      "artifacts": [
+        {
+          "path": ".har/logs",
+          "kind": "directory",
+          "description": "Optional harness logs"
+        }
+      ]
+    },
+    {
+      "id": "logs",
+      "kind": "inspect",
+      "description": "Read recent logs for an agent slot",
+      "artifacts": []
+    },
+    {
+      "id": "teardown",
+      "kind": "teardown",
+      "description": "Stop processes and release agent slot resources",
+      "artifacts": []
+    },
+    {
+      "id": "typecheck",
+      "kind": "test",
+      "description": "Type-check the API and shared libraries (tsc --noEmit on apps/api)",
+      "command": "npx tsc -p apps/api/tsconfig.app.json --noEmit",
+      "artifacts": [],
+      "requiresAgentId": true,
+      "tier": "quick"
+    },
+    {
+      "id": "api-health",
+      "kind": "test",
+      "description": "API health endpoint for the slot's primary app",
+      "script": "stages/api-health.sh",
+      "artifacts": [],
+      "requiresAgentId": true,
+      "tier": "quick"
+    },
+    {
+      "id": "unit-tests",
+      "kind": "test",
+      "description": "Unit tests for every project, as CI runs them (npm test)",
+      "command": "${NPM_BIN:-npm} test",
+      "artifacts": [],
+      "requiresAgentId": true,
+      "tier": "full"
+    },
+    {
+      "id": "lint",
+      "kind": "test",
+      "description": "ESLint for every project, as CI runs it (npm run lint -- --quiet)",
+      "command": "${NPM_BIN:-npm} run lint -- --quiet",
+      "artifacts": [],
+      "requiresAgentId": true,
+      "tier": "full"
+    },
+    {
+      "id": "format-check",
+      "kind": "test",
+      "description": "Prettier check, as CI runs it (npm run format:check)",
+      "command": "${NPM_BIN:-npm} run format:check",
+      "artifacts": [],
+      "requiresAgentId": true,
+      "tier": "full"
+    },
+    {
+      "id": "readiness",
+      "kind": "test",
+      "description": "Agent-usable smoke: sign in, authenticated API call, client + proxy (HARNESS_READINESS_CMD)",
+      "script": "stages/readiness.sh",
+      "artifacts": [],
+      "requiresAgentId": true,
+      "tier": "full"
+    }
+  ],
+  "commitGate": {
+    "enabled": true,
+    "mode": "block",
+    "scope": "worktrees"
+  }
+}

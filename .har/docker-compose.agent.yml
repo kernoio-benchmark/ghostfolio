@@ -1,0 +1,43 @@
+# Shared infrastructure — ONE instance serves all agent slots (fixed ports).
+# Only services listed in HARNESS_INFRA_SERVICES (harness.env) are started by
+# `har env setup-infra`. Ghostfolio needs PostgreSQL and Redis (the same pair as
+# docker/docker-compose.dev.yml).
+services:
+  db:
+    image: postgres:15-alpine
+    restart: always
+    ports:
+      - '${AGENT_DB_PORT:-15432}:5432'
+    environment:
+      POSTGRES_PASSWORD: password
+    volumes:
+      - agent-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - pg_stat_statements.track=all
+    shm_size: 256m
+
+  # One Redis for every slot. Slots are isolated by logical database:
+  # REDIS_DB=<agent id> in env.template. HAR has no port lane for Redis, so the
+  # host port is fixed here and in env.template.
+  redis:
+    image: redis:8-alpine
+    restart: always
+    ports:
+      - '16389:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  agent-db-data:

@@ -4,3 +4,9 @@ npm run affected:lint -- --uncommitted --parallel=2 --quiet || exit 1
 
 # Check formatting on staged and unstaged changes and stop if any issues are found
 npm run format:check -- --uncommitted || exit 1
+
+# >>> har commit gate (managed by `har hooks`) >>>
+if [ "$HAR_SKIP_GATE" != "1" ] && [ -x "$(git rev-parse --git-common-dir)/hooks/har-pre-commit" ]; then
+  "$(git rev-parse --git-common-dir)/hooks/har-pre-commit" || exit 1
+fi
+# <<< har commit gate <<<
