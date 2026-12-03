@@ -47,12 +47,17 @@ export class AuthController {
   @Post('anonymous')
   @UseGuards(CustomThrottlerGuard)
   public async accessTokenLogin(
-    @Body() body: { accessToken: string }
+    @Body() body: { accessToken: string },
+    @Res({ passthrough: true }) response: Response
   ): Promise<OAuthResponse> {
     try {
       const authToken = await this.authService.validateAnonymousLogin(
         body.accessToken
       );
+
+      // The response carries a token: it must not be cached (RFC 6749 §5.1)
+      response.set({ 'Cache-Control': 'no-store', Pragma: 'no-cache' });
+
       return { authToken };
     } catch {
       throw new HttpException(
